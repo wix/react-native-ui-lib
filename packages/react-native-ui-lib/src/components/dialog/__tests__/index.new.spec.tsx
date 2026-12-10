@@ -5,6 +5,7 @@ import Dialog, {DialogProps} from '../index';
 import {DialogDriver} from '../Dialog.driver.new';
 import View from '../../../components/view';
 import Button from '../../../components/button';
+import {Constants} from '../../../commons/new';
 import {ButtonDriver} from '../../../components/button/Button.driver.new';
 
 const testID = 'dialog';
@@ -114,6 +115,7 @@ describe('Dialog sanity checks', () => {
 // Mirrors the non-exported constants in index.tsx.
 const WATCHDOG_INTERVAL_MS = 400;
 const WATCHDOG_MAX_ATTEMPTS = 8;
+const WATCHDOG_SETTLE_PASSES = 2;
 
 // Mounted already `visible` so open/close and the watchdog share one render. Reanimated's mock
 // useSharedValue returns a new value per call (the real one is ref-backed for the component's
@@ -138,10 +140,64 @@ describe('Dialog open animation watchdog', () => {
     expect(withSpringSpy).toHaveBeenCalledTimes(1);
 
     // Reached 1, so the watchdog clears itself for good.
+    const withTimingSpy = jest.spyOn(Reanimated, 'withTiming');
     act(() => {
       jest.advanceTimersByTime(WATCHDOG_INTERVAL_MS * (WATCHDOG_MAX_ATTEMPTS + 3));
     });
     expect(withSpringSpy).toHaveBeenCalledTimes(1);
+    expect(withTimingSpy).not.toHaveBeenCalled();
+  });
+
+  describe('on Android', () => {
+    const originalIsAndroid = Constants.isAndroid;
+
+    beforeEach(() => {
+      Constants.isAndroid = true;
+    });
+
+    afterEach(() => {
+      Constants.isAndroid = originalIsAndroid;
+    });
+
+    it('re-applies the final open state a bounded number of times after reaching full visibility', () => {
+      jest.useFakeTimers();
+      const withSpringSpy = jest.spyOn(Reanimated, 'withSpring');
+      const withTimingSpy = jest.spyOn(Reanimated, 'withTiming');
+      getDriver(<TestCase1 visible/>);
+
+      act(() => {
+        jest.advanceTimersByTime(WATCHDOG_INTERVAL_MS);
+      });
+      expect(withSpringSpy).toHaveBeenCalledTimes(1);
+      expect(withTimingSpy).not.toHaveBeenCalled();
+
+      act(() => {
+        jest.advanceTimersByTime(WATCHDOG_INTERVAL_MS * (WATCHDOG_MAX_ATTEMPTS + 3));
+      });
+      expect(withSpringSpy).toHaveBeenCalledTimes(1);
+      expect(withTimingSpy).toHaveBeenCalledTimes(WATCHDOG_SETTLE_PASSES);
+      withTimingSpy.mock.calls.forEach(([toValue]) => expect(toValue).toBe(1));
+    });
+
+    it('does not re-apply the open state once the dialog is closing', () => {
+      jest.useFakeTimers();
+      const withTimingSpy = jest.spyOn(Reanimated, 'withTiming').mockReturnValue(1);
+      const {dialogDriver} = getDriver(<TestCase1 visible/>);
+
+      act(() => {
+        jest.advanceTimersByTime(WATCHDOG_INTERVAL_MS);
+      });
+      act(() => {
+        dialogDriver.pressOnBackground();
+      });
+      expect(withTimingSpy).toHaveBeenCalledTimes(1);
+      expect(withTimingSpy).toHaveBeenLastCalledWith(0, undefined, expect.any(Function));
+
+      act(() => {
+        jest.advanceTimersByTime(WATCHDOG_INTERVAL_MS * 3);
+      });
+      expect(withTimingSpy).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('keeps retrying while the open animation stays frozen, then permanently gives up at the attempt cap', () => {
