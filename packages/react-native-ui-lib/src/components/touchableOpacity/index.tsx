@@ -89,11 +89,12 @@ class TouchableOpacity extends PureComponent<Props, {active: boolean}> {
   }
 
   getAccessibilityInfo() {
-    const {disabled} = this.props;
+    const {disabled, accessibilityState} = this.props;
 
     return {
-      accessibilityRole: 'button',
-      accessibilityStates: disabled ? ['disabled'] : []
+      accessibilityRole: 'button' as const,
+      // Add `disabled` to the caller's state instead of replacing it
+      accessibilityState: _.isNil(disabled) ? accessibilityState : {...accessibilityState, disabled}
     };
   }
 
@@ -146,12 +147,15 @@ class TouchableOpacity extends PureComponent<Props, {active: boolean}> {
       return <IncubatorTouchableOpacity fsTagName={recorderTag} {...this.props}/>;
     }
 
+    const {accessibilityRole, accessibilityState} = this.getAccessibilityInfo();
+
     return (
       // @ts-ignore
       <RNTouchableOpacity
         fsTagName={recorderTag}
-        {...this.getAccessibilityInfo()}
+        accessibilityRole={accessibilityRole}
         {...others}
+        accessibilityState={accessibilityState}
         onPress={this.onPress}
         onPressIn={this.onPressIn}
         onPressOut={this.onPressOut}
