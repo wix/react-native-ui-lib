@@ -40,7 +40,7 @@ const DialogHeader = (props: DialogHeaderProps = {}) => {
       return (
         <Container onPress={onPress} center flex>
           {!isEmpty(title) && (
-            <Text $textDefault {...titleProps} marginB-s3 style={titleStyle}>
+            <Text $textDefault accessibilityRole={'header'} {...titleProps} marginB-s3 style={titleStyle}>
               {title}
             </Text>
           )}
