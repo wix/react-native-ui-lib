@@ -5,6 +5,7 @@ import {Constants, asBaseComponent} from '../../commons/new';
 import View from '../../components/view';
 import Text from '../../components/text';
 import {LoaderScreenProps} from './types';
+import {absoluteFill} from '../../style/absoluteFill';
 
 class LoaderScreen extends Component<LoaderScreenProps> {
   static displayName = 'LoaderScreen';
@@ -47,7 +48,7 @@ const styles = StyleSheet.create({
     flex: 1
   },
   overlayContainer: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     backgroundColor: Colors.rgba(Colors.white, 0.85),
     zIndex: 100
   },

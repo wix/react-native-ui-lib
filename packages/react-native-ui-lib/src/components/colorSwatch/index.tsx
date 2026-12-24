@@ -6,6 +6,7 @@ import {asBaseComponent, BaseComponentInjectedProps, Constants, ColorsModifiers}
 import View from '../view';
 import TouchableOpacity from '../touchableOpacity';
 import Image from '../image';
+import {absoluteFill} from '../../style/absoluteFill';
 
 export interface ColorInfo {
   index?: number;
@@ -235,7 +236,7 @@ function createStyles({color = DEFAULT_COLOR}) {
       overflow: 'hidden'
     },
     transparentImage: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFill,
       width: DEFAULT_SIZE,
       height: DEFAULT_SIZE,
       borderWidth: 1,

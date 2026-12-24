@@ -12,6 +12,7 @@ import {Animated, StyleSheet, View, I18nManager} from 'react-native';
 import {PanGestureHandler, TapGestureHandler, State} from 'react-native-gesture-handler';
 import {Constants} from '../../commons/new';
 import {HapticService, HapticType} from '../../services';
+import {absoluteFill} from '../../style/absoluteFill';
 
 
 const DRAG_TOSS = 0.05;
@@ -541,11 +542,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden'
   },
   leftActions: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     flexDirection: I18nManager.isRTL ? 'row-reverse' : 'row'
   },
   rightActions: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     flexDirection: I18nManager.isRTL ? 'row' : 'row-reverse'
   }
 });

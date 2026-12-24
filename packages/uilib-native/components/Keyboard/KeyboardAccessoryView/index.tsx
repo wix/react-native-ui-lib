@@ -12,6 +12,7 @@ import {
 import KeyboardTrackingView, {KeyboardTrackingViewProps} from '../KeyboardTrackingView';
 import CustomKeyboardView from './CustomKeyboardView';
 import KeyboardUtils, {KeyboardHeightListener} from './KeyboardUtils';
+import {absoluteFill} from '../../absoluteFill';
 
 const IsIOS = Platform.OS === 'ios';
 const IsAndroid = Platform.OS === 'android';
@@ -236,7 +237,7 @@ const styles = StyleSheet.create({
   trackingToolbarContainer: {
     ...Platform.select({
       ios: {
-        ...StyleSheet.absoluteFillObject,
+        ...absoluteFill,
         top: undefined
       }
     })

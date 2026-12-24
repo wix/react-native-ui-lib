@@ -15,6 +15,7 @@ import {Constants, asBaseComponent} from '../../commons/new';
 import TopBar, {ModalTopBarProps} from './TopBar';
 import View from '../../components/view';
 import {LogService} from 'services';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const BlurView = BlurViewPackage?.BlurView;
 
@@ -152,7 +153,7 @@ class Modal extends Component<ModalProps> {
 
 const styles = StyleSheet.create({
   touchableOverlay: {
-    ...StyleSheet.absoluteFillObject
+    ...absoluteFill
   },
   fill: {
     flex: 1

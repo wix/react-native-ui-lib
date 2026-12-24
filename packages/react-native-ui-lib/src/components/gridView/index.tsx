@@ -9,6 +9,7 @@ import Text from '../text';
 import {Constants} from '../../commons/new';
 import GridListItem, {GridListItemProps} from '../gridListItem';
 import {formatLastItemLabel} from '../../helpers/FormattingPresenter';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const DEFAULT_NUM_COLUMNS = 3;
 const DEFAULT_ITEM_SPACINGS = Spacings.s4;
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap'
   },
   overlayContainer: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     alignItems: 'center',
     justifyContent: 'center'
   }

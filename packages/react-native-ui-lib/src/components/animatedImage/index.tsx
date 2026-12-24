@@ -6,6 +6,7 @@ import View from '../../components/view';
 import Image, {ImageProps} from '../../components/image';
 import {useDidUpdate} from '../../hooks';
 import Constants from '../../commons/Constants';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const UIAnimatedImage = Animated.createAnimatedComponent<ImageProps>(Image);
 
@@ -106,7 +107,7 @@ export default AnimatedImage;
 
 const styles = StyleSheet.create({
   loader: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     justifyContent: 'center'
   }
 });

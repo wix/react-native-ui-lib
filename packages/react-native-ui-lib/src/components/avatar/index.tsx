@@ -23,6 +23,7 @@ import * as AvatarHelper from '../../helpers/AvatarHelper';
 import {useThemeProps} from '../../hooks';
 import {isSvg} from '../../utils/imageUtils';
 import Constants from '../../commons/Constants';
+import {absoluteFill} from '../../style/absoluteFill';
 
 export enum BadgePosition {
   TOP_RIGHT = 'TOP_RIGHT',
@@ -288,7 +289,7 @@ const Avatar = forwardRef<any, AvatarProps>((props: AvatarProps, ref: React.Forw
   }, [props]);
 
   const _imageStyle = useMemo(() => {
-    return [_baseContainerStyle, StyleSheet.absoluteFillObject, imageStyle];
+    return [_baseContainerStyle, absoluteFill, imageStyle];
   }, [_baseContainerStyle, imageStyle]);
 
   const renderImage = () => {
@@ -382,7 +383,7 @@ const Avatar = forwardRef<any, AvatarProps>((props: AvatarProps, ref: React.Forw
 
 const styles = StyleSheet.create({
   initialsContainer: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: BorderRadiuses.br100,

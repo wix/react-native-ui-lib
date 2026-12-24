@@ -5,6 +5,7 @@ import {Colors, Shadows} from '../../style';
 import {asBaseComponent} from '../../commons/new';
 import View from '../view';
 import Button, {ButtonProps} from '../button';
+import {absoluteFill} from '../../style/absoluteFill';
 
 export type ActionBarProps = {
   /**
@@ -90,7 +91,7 @@ function createStyles({height, backgroundColor}: any) {
       height
     },
     absoluteContainer: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFill,
       top: undefined,
       backgroundColor,
       ...Shadows.white40.top
