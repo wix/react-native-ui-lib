@@ -3,6 +3,7 @@ import {type StyleProp, StyleSheet, type ViewStyle} from 'react-native';
 import Reanimated, {useAnimatedStyle, useAnimatedReaction, runOnJS} from 'react-native-reanimated';
 // import {Freeze} from 'react-freeze';
 import TabBarContext from './TabBarContext';
+import {absoluteFill} from '../../style/absoluteFill';
 
 export interface TabControllerPageProps {
   /**
@@ -112,5 +113,5 @@ export default function TabPage({
 }
 
 const styles = StyleSheet.create({
-  page: StyleSheet.absoluteFillObject
+  page: absoluteFill
 });

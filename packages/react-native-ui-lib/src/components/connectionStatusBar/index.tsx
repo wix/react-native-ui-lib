@@ -8,6 +8,7 @@ import View from '../view';
 import {Constants, asBaseComponent} from '../../commons/new';
 import {LogService} from 'services';
 import {ConnectionStatusBarProps, ConnectionStatusBarState, DEFAULT_PROPS} from './types';
+import {absoluteFill} from '../../style/absoluteFill';
 export {ConnectionStatusBarProps};
 
 /**
@@ -137,7 +138,7 @@ function createStyles() {
       backgroundColor: Colors.grey30
     },
     absolutePosition: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFill,
       bottom: undefined
     },
     container: {
