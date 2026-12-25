@@ -89,7 +89,7 @@ const deprecationErrors = [
         {
           "prop": "title", // the prop to depreciate
           "message": "Please use `label` prop instead of `title` prop", // custom message to the user
-          "fix": { "propName": "label" } // provice auto fix
+          "fix": { "propName": "label" } // provide auto fix
         }
       ]
     },
