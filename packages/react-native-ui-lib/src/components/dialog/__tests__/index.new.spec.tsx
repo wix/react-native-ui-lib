@@ -183,3 +183,21 @@ describe('Dialog open animation watchdog', () => {
     expect(withSpringSpy).not.toHaveBeenCalled();
   });
 });
+
+describe('Dialog header accessibility', () => {
+  it('announces the title as a heading', () => {
+    const renderTree = render(<TestCase1 visible headerProps={{title: 'Title', subtitle: 'Subtitle'}}/>);
+    expect(renderTree.getByText('Title').props.accessibilityRole).toBe('header');
+    expect(renderTree.getByRole('header', {name: 'Title'})).toBeTruthy();
+  });
+
+  it('does not make the subtitle a heading', () => {
+    const renderTree = render(<TestCase1 visible headerProps={{title: 'Title', subtitle: 'Subtitle'}}/>);
+    expect(renderTree.getByText('Subtitle').props.accessibilityRole).toBeUndefined();
+  });
+
+  it('lets titleProps override the title role', () => {
+    const renderTree = render(<Dialog.Header title={'Title'} titleProps={{accessibilityRole: 'text'}}/>);
+    expect(renderTree.getByText('Title').props.accessibilityRole).toBe('text');
+  });
+});
