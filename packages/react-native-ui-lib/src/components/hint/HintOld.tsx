@@ -22,6 +22,7 @@ import Text from '../text';
 import Image from '../image';
 import Modal from '../modal';
 import TouchableOpacity from '../touchableOpacity';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const sideTip = require('./assets/hintTipSide.png');
 const middleTip = require('./assets/hintTipMiddle.png');
@@ -468,7 +469,7 @@ class Hint extends Component<HintProps, HintState> {
           testID={`${testID}.overlay`}
         >
           {onBackgroundPress && (
-            <TouchableWithoutFeedback style={StyleSheet.absoluteFillObject} onPress={onBackgroundPress}>
+            <TouchableWithoutFeedback style={absoluteFill} onPress={onBackgroundPress}>
               <View flex/>
             </TouchableWithoutFeedback>
           )}

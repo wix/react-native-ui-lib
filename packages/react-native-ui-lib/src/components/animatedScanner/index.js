@@ -4,6 +4,7 @@ import {StyleSheet, Animated} from 'react-native';
 import {Colors} from '../../style';
 import {BaseComponent} from '../../commons';
 import View from '../../components/view';
+import {absoluteFill} from '../../style/absoluteFill';
 
 // TODO: add finisher animation (check icon animation or something)
 /**
@@ -74,7 +75,7 @@ export default class AnimatedScanner extends BaseComponent {
     const {isDone, animatedProgress} = this.state;
 
     return (
-      <View style={[{...StyleSheet.absoluteFillObject}, containerStyle]}>
+      <View style={[{...absoluteFill}, containerStyle]}>
         <Animated.View
           style={[
             this.styles.container,
@@ -100,12 +101,12 @@ export default class AnimatedScanner extends BaseComponent {
 function createStyles() {
   return StyleSheet.create({
     container: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFill,
       backgroundColor: Colors.white,
       opacity: 0.9
     },
     scanner: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFill,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: Colors.grey50
     }

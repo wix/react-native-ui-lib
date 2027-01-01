@@ -6,6 +6,7 @@ import TypographyPresets from '../style/typographyPresets';
 import {SpacingLiterals} from '../style/spacings';
 import {colorsPalette} from '../style/colorsPalette';
 import type {Dictionary} from '../typings/common';
+import {absoluteFill} from '../style/absoluteFill';
 
 export const FLEX_KEY_PATTERN = /^flex(G|S)?(-\d*)?$/;
 export const PADDING_KEY_PATTERN = new RegExp(`padding[LTRBHV]?-([0-9]*|${Spacings.getKeysPattern()})`);
@@ -457,7 +458,7 @@ export function getAlteredModifiersOptions(currentProps: any, nextProps: any) {
 
 const styles = StyleSheet.create({
   absolute: {position: 'absolute'},
-  absoluteFill: StyleSheet.absoluteFillObject,
+  absoluteFill,
   absoluteTop: {position: 'absolute', top: 0},
   absoluteBottom: {position: 'absolute', bottom: 0},
   absoluteLeft: {position: 'absolute', left: 0},

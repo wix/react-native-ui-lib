@@ -1,4 +1,5 @@
 import React from 'react';
+import {TouchableOpacity as RNTouchableOpacity} from 'react-native';
 import {render, screen, userEvent} from '@testing-library/react-native';
 import TouchableOpacity from '../index';
 
@@ -57,6 +58,39 @@ describe('TouchableOpacity', () => {
 
       expect(onPress).toHaveBeenCalledTimes(1);
       expect(onLongPress).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('accessibility', () => {
+    const getRNTouchableProps = () => screen.UNSAFE_getByType(RNTouchableOpacity).props;
+
+    it('should pass a disabled accessibilityState, not the removed accessibilityStates prop', () => {
+      render(<TouchableOpacity testID={TEST_ID} disabled/>);
+
+      expect(getRNTouchableProps().accessibilityState).toEqual({disabled: true});
+      expect(getRNTouchableProps().accessibilityStates).toBeUndefined();
+      expect(screen.getByTestId(TEST_ID).props.accessibilityState).toEqual(expect.objectContaining({disabled: true}));
+    });
+
+    it('should add disabled to an accessibilityState passed by the caller', () => {
+      render(<TouchableOpacity testID={TEST_ID} disabled accessibilityState={{selected: true}}/>);
+
+      expect(getRNTouchableProps().accessibilityState).toEqual({selected: true, disabled: true});
+    });
+
+    it('should keep the caller accessibilityState as is when disabled is not passed', () => {
+      const accessibilityState = {checked: true};
+      render(<TouchableOpacity testID={TEST_ID} accessibilityState={accessibilityState}/>);
+
+      expect(getRNTouchableProps().accessibilityState).toBe(accessibilityState);
+    });
+
+    it('should default the role to button and keep a role passed by the caller', () => {
+      const {rerender} = render(<TouchableOpacity testID={TEST_ID}/>);
+      expect(getRNTouchableProps().accessibilityRole).toBe('button');
+
+      rerender(<TouchableOpacity testID={TEST_ID} accessibilityRole="link"/>);
+      expect(getRNTouchableProps().accessibilityRole).toBe('link');
     });
   });
 });

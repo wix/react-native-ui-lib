@@ -14,6 +14,7 @@ import {useThemeProps} from '../../hooks';
 import View from '../view';
 import Text from '../text';
 import TouchableOpacity from '../touchableOpacity';
+import {absoluteFill} from '../../style/absoluteFill';
 
 export interface MaskedInputProps extends Omit<TextInputProps, 'value'> {
   /**
@@ -122,7 +123,7 @@ function MaskedInput(props: MaskedInputProps, ref: ForwardedRef<any>) {
 
 const styles = StyleSheet.create({
   hiddenInput: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     zIndex: 1,
     color: 'transparent',
     backgroundColor: 'transparent',

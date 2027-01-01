@@ -17,6 +17,7 @@ import View from '../view';
 import Text from '../text';
 import Button, {ButtonProps, ButtonSize} from '../button';
 import PageControl, {PageControlProps} from '../pageControl';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const defaultOverlayColor = Colors.rgba(Colors.black, 0.82);
 const defaultTextColor = Colors.white;
@@ -429,7 +430,7 @@ const styles = StyleSheet.create({
     lineHeight: messageLineHeight
   },
   touchableOverlay: {
-    ...StyleSheet.absoluteFillObject
+    ...absoluteFill
   }
 });
 export {FeatureHighlight}; // for tests

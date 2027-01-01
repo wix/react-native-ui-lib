@@ -5,6 +5,7 @@ import {Colors} from '../../style';
 import View from '../view';
 import Assets from '../../assets';
 import Constants from '../../commons/Constants';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const OVERLY_TYPES = {
   VERTICAL: 'vertical',
@@ -126,7 +127,7 @@ class Overlay extends PureComponent<OverlayTypes> {
 
 const styles = StyleSheet.create({
   container: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     width: Constants.isWeb ? '100%' : undefined
   },
   top: {
@@ -142,7 +143,7 @@ const styles = StyleSheet.create({
     height: '40%'
   },
   customContent: {
-    ...StyleSheet.absoluteFillObject
+    ...absoluteFill
   }
 });
 

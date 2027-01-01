@@ -3,6 +3,7 @@ import React, {ReactElement} from 'react';
 import {StyleSheet, ViewProps, StyleProp, ViewStyle, GestureResponderEvent} from 'react-native';
 import {Colors} from '../../style';
 import View from '../../components/view';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const TRACK_HEIGHT = 6;
 
@@ -95,7 +96,7 @@ const styles = StyleSheet.create({
     right: 0
   },
   touchArea: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     backgroundColor: Colors.transparent
   }
 });

@@ -1,9 +1,10 @@
 import React, {type JSX} from 'react';
-import {processColor, StyleSheet, Modal, ViewStyle} from 'react-native';
+import {processColor, Modal, ViewStyle} from 'react-native';
 // Import the Codegen specification for New Architecture
 import HighlighterViewNativeComponent, {
   HighlightViewTagParams as NativeHighlightViewTagParams
 } from '../../specs/HighlighterViewNativeComponent';
+import {absoluteFill} from '../absoluteFill';
 
 const DefaultOverlayColor = 'rgba(0, 0, 0, 0.5)';
 
@@ -81,7 +82,7 @@ const HighlighterOverlayView = (props: HighlighterOverlayViewProps) => {
     >
       <HighlighterViewNativeComponent
         highlightFrame={highlightFrame}
-        style={[style, {...StyleSheet.absoluteFillObject, backgroundColor: 'transparent'}]}
+        style={[style, {...absoluteFill, backgroundColor: 'transparent'}]}
         overlayColor={overlayColorToUse}
         borderRadius={borderRadius}
         strokeColor={strokeColorToUse}

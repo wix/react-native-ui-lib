@@ -15,6 +15,7 @@ import Assets from '../../assets';
 import CardContext from './CardContext';
 import * as CardPresenter from './CardPresenter';
 import {LogService} from 'services';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const BlurView = BlurViewPackage?.BlurView;
 
@@ -316,11 +317,11 @@ function createStyles({width, height, borderRadius, selectionOptions}: CardProps
       shadowOffset: {height: 5, width: 0}
     },
     blurView: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFill,
       borderRadius: brRadius
     },
     selectedBorder: {
-      ...StyleSheet.absoluteFillObject,
+      ...absoluteFill,
       borderRadius: DEFAULT_BORDER_RADIUS,
       borderWidth: selectionOptionsWithDefaults.borderWidth,
       borderColor: selectionOptionsWithDefaults.color

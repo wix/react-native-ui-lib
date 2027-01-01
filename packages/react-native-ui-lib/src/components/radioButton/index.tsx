@@ -173,14 +173,14 @@ class RadioButton extends PureComponent<Props, RadioButtonState> {
   };
 
   getAccessibilityProps = () => {
-    const {label = '', selected, disabled} = this.props;
+    const {label = '', selected, disabled, accessibilityState} = this.props;
     const selectedAccessibilityText = selected ? 'selected' : 'unselected';
     const accessibilityLabel = `${selectedAccessibilityText}. ${label}`;
 
     return {
       accessible: true,
-      accessibilityStates: disabled ? ['disabled'] : undefined,
-      accessibilityRole: 'button', // 'radio', TODO: uncomment when switching to RN60
+      accessibilityState: {...accessibilityState, checked: Boolean(selected), disabled: Boolean(disabled)},
+      accessibilityRole: 'radio' as const,
       accessibilityLabel
     };
   };

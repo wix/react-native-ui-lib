@@ -16,6 +16,7 @@ import useHintPosition from './hooks/useHintPosition';
 import HintMockChildren from './HintMockChildren';
 import HintAnchor from './HintAnchor';
 import HintBubble from './HintBubble';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const DEFAULT_COLOR = Colors.$backgroundPrimaryHeavy;
 const DEFAULT_HINT_OFFSET = Spacings.s4;
@@ -129,7 +130,7 @@ const Hint = (props: HintProps) => {
           testID={`${testID}.overlay`}
         >
           {onBackgroundPress && (
-            <TouchableWithoutFeedback style={StyleSheet.absoluteFillObject} onPress={onBackgroundPress}>
+            <TouchableWithoutFeedback style={absoluteFill} onPress={onBackgroundPress}>
               <View flex/>
             </TouchableWithoutFeedback>
           )}

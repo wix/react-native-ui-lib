@@ -21,6 +21,7 @@ import View from '../view';
 import IncubatorSlider from '../../incubator/slider';
 import {SliderProps} from './types';
 import Thumb from './Thumb';
+import {absoluteFill} from '../../style/absoluteFill';
 
 const TRACK_SIZE = 6;
 const THUMB_SIZE = 24;
@@ -702,7 +703,7 @@ const styles = StyleSheet.create({
     right: 0
   },
   touchArea: {
-    ...StyleSheet.absoluteFillObject,
+    ...absoluteFill,
     backgroundColor: 'transparent'
   }
 });
