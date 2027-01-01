@@ -5,6 +5,7 @@ import {
   Extrapolation,
   interpolate,
   runOnJS,
+  runOnUI,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
@@ -32,6 +33,9 @@ const THRESHOLD_VELOCITY = 750;
 // Longer than a healthy open (~240ms), so a normal open always wins and the watchdog no-ops.
 const OPEN_WATCHDOG_INTERVAL_MS = 400;
 const OPEN_WATCHDOG_MAX_ATTEMPTS = 8;
+const OPEN_WATCHDOG_SETTLE_PASSES = 2;
+const SETTLE_START_VISIBILITY = 0.999;
+const SETTLE_DURATION_MS = 100;
 
 export interface DialogStatics {
   directions: typeof DialogDirectionsEnum;
@@ -65,6 +69,7 @@ const Dialog = (props: DialogProps, ref: ForwardedRef<DialogImperativeMethods>) 
 
   const visibility = useSharedValue(0); // value between 0 (closed) and 1 (open)
   const initialTranslation = useSharedValue(0);
+  const targetVisibility = useSharedValue(0);
   const [modalVisibility, setModalVisibility] = useState(visible); // unfortunately this is needed when changing visibility by the user (clicking on an option etc)
 
   const {setRef, onLayout, hiddenLocation: _hiddenLocation} = useHiddenLocation<RNView>();
@@ -95,13 +100,24 @@ const Dialog = (props: DialogProps, ref: ForwardedRef<DialogImperativeMethods>) 
 
   const close = useCallback(() => {
     'worklet';
+    targetVisibility.value = 0;
     visibility.value = withTiming(0, undefined, _onDismiss);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [_onDismiss]);
 
   const open = useCallback(() => {
     'worklet';
+    targetVisibility.value = 1;
     visibility.value = withSpring(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const reassertOpen = useCallback(() => {
+    'worklet';
+    if (targetVisibility.value === 1 && visibility.value >= 1) {
+      visibility.value = SETTLE_START_VISIBILITY;
+      visibility.value = withTiming(1, {duration: SETTLE_DURATION_MS});
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -132,20 +148,30 @@ const Dialog = (props: DialogProps, ref: ForwardedRef<DialogImperativeMethods>) 
   // part-way and freezes. Armed on `modalVisibility` alone, since gating on measurement is the
   // bug being worked around. Re-opens a frozen animation only: `close()` animates while
   // `modalVisibility` is still true, so a decreasing value is a dismiss in progress, not a strand.
+  // On Android the shared value can reach 1 while the native views keep an intermediate frame, so
+  // once open it re-drives the last step of the animation to push the final props again.
   useEffect(() => {
     if (!modalVisibility) {
       return;
     }
     let attempts = 0;
+    let settlePasses = 0;
     let previous = visibility.value;
     const interval = setInterval(() => {
       const current = visibility.value;
       attempts += 1;
-      if (current >= 1 || current < previous || attempts > OPEN_WATCHDOG_MAX_ATTEMPTS) {
+      if (current < previous || attempts > OPEN_WATCHDOG_MAX_ATTEMPTS) {
         clearInterval(interval);
         return;
       }
-      if (current === previous) {
+      if (current >= 1) {
+        if (!Constants.isAndroid || settlePasses >= OPEN_WATCHDOG_SETTLE_PASSES) {
+          clearInterval(interval);
+          return;
+        }
+        settlePasses += 1;
+        runOnUI(reassertOpen)();
+      } else if (current === previous) {
         open();
       }
       previous = current;
